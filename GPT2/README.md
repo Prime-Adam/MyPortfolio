@@ -22,7 +22,7 @@ The following are the weights and hyperparameters used in this project.
 | Weight Tying | Enabled |
 | Total Parameters | 124,439,808 |
 
-##Dataset and preprocessing
+## Dataset and preprocessing
 
 The model was pre-trained on the FineWeb-Edu sample 10BT dataset because of its filtered educational content. However, due to computational constraints, only 2 billion tokens were used to train the model. The dataset was streamed from Hugging Face with an English confidence score of 0.95. 
 This project also reused the original GPT-2 BPE tokenizer because it is simple and effective at a subword level, which balances the trade-off between vocab size and sequence length. 
@@ -37,7 +37,7 @@ Initially, I planned to train the model on about 750M tokens. However, midway th
 
 During training, the tokenised corpus was divided into segments of 1,024 context tokens. Input sequences and their corresponding targets were constructed by shifting the target sequence one token forward to enable autoregressive next-token prediction.
 
-##Model Architecture and Design Decisions
+## Model Architecture and Design Decisions
 
 1. Causal Multi-Head Self-Attention:
    The model uses causal multi-head self-attention to stay faithful to the original architecture. It uses 12 heads with a head dimension of 64. Furthermore, causal masking is used so that it prevents attending to future tokens. Multi-head attention is used to capture different relationships in the context. Additionally, for softmax and masking, PyTorch's scaled dot-product attention (SDPA) is used to take advantage of optimised GPU attention kernels.
