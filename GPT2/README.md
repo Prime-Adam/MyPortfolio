@@ -69,3 +69,8 @@ Training was divided into two stages: initial pretraining and continued pretrain
 | Model Compilation | torch.compile |
 | Evaluation Interval | 4,500 steps |
 | Checkpoint Interval | 4,500 steps |
+
+BF16 mixed-precision training, fused AdamW, and PyTorch model compilation were used to improve computational efficiency and reduce GPU memory requirements. For continued pretraining, the learning rate was reduced to accommodate further learning while lowering the risk of gradient instability. 
+Lastly, checkpoints are used, and the weights are saved at intervals so that if the training is interrupted, not all of it will not be lost. 
+
+## Evaluation and Results
