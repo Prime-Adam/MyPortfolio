@@ -42,4 +42,4 @@ During training, the tokenised corpus was divided into segments of 1,024 context
 1. Causal Multi-Head Self-Attention:
    The model uses causal multi-head self-attention to stay faithful to the original architecture. It uses 12 heads with a head dimension of 64. Furthermore, causal masking is used so that it prevents attending to future tokens. Multi-head attention is used to capture different relationships in the context. Additionally, for softmax and masking, PyTorch's scaled dot-product attention (SDPA) is used to take advantage of optimised GPU attention kernels.
 
-2. Post-Layer Normalisation: Unlike GPT-2's pre-layer normalisation, this model uses post-layer normalisation. This was an oversight or a misconception on my part. Initially, I thought that \(y=\operatorname{LN}(x+F(x))\)
+2. Post-Layer Normalisation: Unlike GPT-2's pre-layer normalisation, this model uses post-layer normalisation. This was an oversight or a misconception on my part. Initially, I thought that \(y={LN}(x+F(x))\)
