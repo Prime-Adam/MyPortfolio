@@ -7,7 +7,7 @@ The following are the weights and hyperparameters used in this project.
 | Parameter/Setting | Value |
 |-------------------|-------------|
 | Embedding Dimension | 768 |
-| Hidden Dimension | 3072 |
+| Feed-Forward Dimension | 3072 |
 | MLP | GELU with tanh approximation |
 | Attention Heads | 12 |
 | Head Dimension | 64 |
@@ -42,7 +42,30 @@ During training, the tokenised corpus was divided into segments of 1,024 context
 1. Causal Multi-Head Self-Attention:
    The model uses causal multi-head self-attention to stay faithful to the original architecture. It uses 12 heads with a head dimension of 64. Furthermore, causal masking is used so that it prevents attending to future tokens. Multi-head attention is used to capture different relationships in the context. Additionally, for softmax and masking, PyTorch's scaled dot-product attention (SDPA) is used to take advantage of optimised GPU attention kernels.
 
-2. Post-Layer Normalisation: Unlike GPT-2's pre-layer normalisation, this model uses post-layer normalisation. This was an oversight or a misconception on my part. Initially, I thought that y = LayerNorm(x + FF(x)) was actually a prenorm. However, midway through training, I found out that the actual pre-norm is y = x + F(LayerNorm(x)). And I later learned that it's recommended to keep the residual stream clean. Furthermore, through a machine learning course, Stanford CS 336, I found out that although post-layer norm helps stabilize the activations throughout the network, it is more sensitive to changes, and learning instability spikes can occur.
+2. Post-Layer Normalisation: Unlike GPT-2's pre-layer normalisation, this model uses post-layer normalisation. This was an oversight or a misconception on my part. Initially, I thought that y = LayerNorm(x + FF(x)) was actually a pre-norm. However, midway through training, I found out that the actual pre-norm is y = x + F(LayerNorm(x)). And I later learned that it's recommended to keep the residual stream clean. Furthermore, through a machine learning course, Stanford CS 336, I found out that although post-layer norm helps stabilize the activations throughout the network, it is more sensitive to changes, and learning gradient instability spikes can occur.
 
-3. GELU Activation Function is used to stay faithful to the original GPT-2 architecture, although modern models prefer a gated one.
-4. 
+3. GELU Activation Function is used to stay faithful to the original GPT-2 architecture, although modern models prefer a gated one. The intermediate representation is expanded from 768 to 3,072 dimensions before being projected back to 768 dimensions.
+4. Learned Absolute Positional Embeddings are used, which are added to the total token embeddings. Since this is my first project, I used this type of positional embedding as it is simple.
+5. Weight Tying: The final transformer head and token embedding matrix share the same trainable weight which means less read/write and thus, this improves the optimisation. Furthermore, this reduces the model's param count by 38,597,376 which saves not only model storage but also v-ram training memory.  
+
+## Training Methodology
+
+Training was divided into two stages: initial pretraining and continued pretraining. And the exact training configurations are as follows:
+
+| Parameter/Setting | Value |
+|-------------------|-------|
+| Optimiser | Fused AdamW |
+| Initial Learning Rate | 3e-4 |
+| Continued Pretraining Learning Rate | 1e-4 |
+| Weight Decay | 0.01 |
+| Learning Rate Scheduler (Continuation) | None (Constant Learning Rate) |
+| Continuation Batch Size | 8 → 32 |
+| Sequence Length | 1,024 |
+| Tokens per Optimiser Step | 8,192 → 32,768 |
+| Gradient Clipping | 1.0 |
+| Loss Function | Cross-Entropy |
+| Training Precision | BF16 Mixed Precision |
+| Hardware | NVIDIA A100 40GB |
+| Model Compilation | torch.compile |
+| Evaluation Interval | 4,500 steps |
+| Checkpoint Interval | 4,500 steps |
