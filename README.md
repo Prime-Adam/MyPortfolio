@@ -8,4 +8,7 @@ Moe model 2
 Moe model 3
 Moe model 4
 Scaling Law experiment.
-MFU benchmarking
+
+## Model Weights
+
+The pretrained weights of all 4 MoE models and the shared tokenizer are available on [Hugging Face](https://huggingface.co/ytyiury/Clown3).
