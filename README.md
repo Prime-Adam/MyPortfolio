@@ -2,12 +2,8 @@
 
 Hello! Welcome to my portfolio. Here, you can find almost all the projects that I have done. Currently, I have the following projects:
 
-GPT-2-style 124M language model
-Moe model 1
-Moe model 2
-Moe model 3
-Moe model 4
-Scaling Law experiment.
+1. GPT-2-style 124M language model
+2. Scaling Law experiment using 4 models
 
 ## Model Weights
 
