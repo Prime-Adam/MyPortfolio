@@ -74,3 +74,24 @@ BF16 mixed-precision training, fused AdamW, and PyTorch model compilation were u
 Lastly, checkpoints are used, and the weights are saved at intervals so that if the training is interrupted, not all of it will not be lost. 
 
 ## Evaluation and Results
+
+During continued pretraining, the model was evaluated at intervals of 4,500 steps and at the end of each epoch. Cross-entropy loss was used to evaluate the model's next-token prediction, and perplexity was calculated by taking the exponential of the validation loss. The best results obtained are as follows:
+
+| Metric | Value |
+|--------|------:|
+| Best validation loss | 3.3342 |
+| Best perplexity | 28.05 |
+
+## Limitations and Future Improvements
+
+There are a few things that could be improved in future projects:
+
+1. Normalisation: As mentioned earlier, I used post-layer normalisation due to a misconception. In future projects, pre-layer normalisation or pre-RMSNorm could be used instead to improve training stability.
+2. Learning Rate Scheduler: Instead of using a constant learning rate during continued pretraining, a learning rate scheduler with warmup and decay could be used.
+3. Dataset and Tokenizer: The model was only trained on FineWeb-Edu. It would be interesting to see how a more diverse dataset and a custom tokenizer would affect the model's performance.
+4. Evaluation: Apart from validation loss and perplexity, the model could also be evaluated on different downstream tasks to better understand its capabilities.
+
+## Conclusion
+
+To conclude, I implemented and pretrained a 124M-parameter GPT-2-style language model from scratch using approximately 2 billion training tokens, with a best validation loss and perplexity of 3.3342 and 28.05, respectively. Since this was my first language model project, there were a few misconceptions and limitations in both the architecture and training methodology. However, through this project, I have gained practical experience in implementing the transformer architecture, dataset preprocessing, tokenisation and optimising the training process under computational constraints. Furthermore, the things I learned throughout this project can be applied to my future projects. 
+
