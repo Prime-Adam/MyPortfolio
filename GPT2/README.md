@@ -37,6 +37,10 @@ Initially, I planned to train the model on about 750M tokens. However, midway th
 
 During training, the tokenised corpus was divided into segments of 1,024 context tokens. Input sequences and their corresponding targets were constructed by shifting the target sequence one token forward to enable autoregressive next-token prediction.
 
+## Model Weights
+
+The pretrained model weights are available on [Hugging Face](https://huggingface.co/ytyiury/GPT2_Small_Pretrained).
+
 ## Model Architecture and Design Decisions
 
 1. Causal Multi-Head Self-Attention:
