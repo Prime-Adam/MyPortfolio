@@ -42,6 +42,10 @@ The following settings are shared under the same architectural design:
 
 The total parameter count includes all 14 experts in each transformer layer, whereas the active parameter count includes the shared attention, router and normalisation parameters together with only 2 experts per layer. 
 
+## Model Weights
+
+The pretrained weights of all 4 MoE models and the shared tokenizer are available on [Hugging Face](https://huggingface.co/ytyiury/Clown3).
+
 ## Dataset and preprocessing
 
 Unlike my previous project where I used only FineWeb-Edu, this project uses a mixture of 7 different data sources. The reason for using a mixture is to provide the model with a wider range of knowledge and writing styles rather than relying entirely on educational web text. Furthermore, the inclusion of mathematical and programming data is intended to expose the model to more structured information and problem-solving patterns.
