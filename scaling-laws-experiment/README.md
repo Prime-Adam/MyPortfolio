@@ -92,6 +92,10 @@ Future experiments should focus on staying consistent with the variables and inv
 
 To conclude, results demonstrate a consistent decrease in validation loss and perplexity across the three smaller MoE models as model size and training-token budgets increased. Using these observations, a power-law relationship was fitted to extrapolate the expected performance of Model 4. The extrapolated equation substantially overestimated the actual validation loss of the larger MoE model. However, since the dataset mixture was used in Model 4, a clear conclusion should not be made. Despite the limitations, this experiment provided practical experience in MoE model scaling, experimental design, log-log regression, and the challenges of conducting controlled machine learning research under computational constraints.
 
+## Model Weights
+
+The pretrained weights of all 4 MoE models and the shared tokenizer are available on [Hugging Face](https://huggingface.co/ytyiury/Clown3).
+
 Lastly, a question came to mind because of Model 4's observed validation loss: "Was the significant improvement caused by increased model parameters/total compute, or a more diverse dataset, or a combination of both?"
 
 
